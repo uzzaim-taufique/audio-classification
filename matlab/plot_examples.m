@@ -22,3 +22,4 @@ for c = 1:3
 end
 
 saveas(gcf, fullfile(resultsFolder, 'examples.png'));
+load(listFile);

@@ -55,3 +55,4 @@ for c = 1:3
     ratio = sum(yBand.^2) / sum(y.^2);
     disp([classNames{c} ': ' num2str(ratio * 100) ' %'])
 end
+load(listFile);

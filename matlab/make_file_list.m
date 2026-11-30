@@ -46,3 +46,4 @@ end
 
 save('file_list.mat', 'filePaths', 'labels', 'folds');
 disp('Saved file_list.mat')
+save(listFile, 'filePaths', 'labels', 'folds');
