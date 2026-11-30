@@ -26,3 +26,6 @@ classNames = {'speech', 'music', 'noise'};
 % frames
 frameLen = 512;
 hop = 256;
+% mfcc
+numBands = 26;
+numMfcc = 13;
