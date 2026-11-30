@@ -4,6 +4,7 @@
 projectFolder = 'D:\AudioClassification';
 dataFolder = fullfile(projectFolder, 'data', 'UrbanSound8K');
 csvFile = fullfile(dataFolder, 'UrbanSound8K.csv');
+libriFolder = fullfile(projectFolder, 'data', 'LibriSpeech', 'dev-clean');
 resultsFolder = fullfile(projectFolder, 'results');
 listFile = fullfile(projectFolder, 'file_list.mat');
 

@@ -2,10 +2,10 @@
 
 clear; clc; close all;
 project_settings
-load('file_list.mat');
+load(listFile);
 
 % speech clip before and after cleaning
-x = load_clip(filePaths{2}, fs, N);
+x = load_clip(filePaths{exampleRows(1)}, fs, N);
 y = preprocess_clip(x, fs);
 t = (0:N-1) / fs;
 
@@ -29,7 +29,7 @@ xlabel('Frequency (Hz)'); ylabel('dB'); grid on;
 saveas(gcf, fullfile(resultsFolder, 'before_after.png'));
 
 % filter vs filtfilt on music clip
-x = load_clip(filePaths{95}, fs, N);
+x = load_clip(filePaths{exampleRows(2)}, fs, N);
 [b, a] = butter(4, 1000 / (fs/2), 'low');
 y1 = filter(b, a, x);
 y2 = filtfilt(b, a, x);
@@ -46,13 +46,11 @@ saveas(gcf, fullfile(resultsFolder, 'filter_vs_filtfilt.png'));
 
 % energy in speech band
 [b, a] = butter(4, [300 3400] / (fs/2), 'bandpass');
-rows = [2 95 23];
 
 for c = 1:3
-    x = load_clip(filePaths{rows(c)}, fs, N);
+    x = load_clip(filePaths{exampleRows(c)}, fs, N);
     y = preprocess_clip(x, fs);
     yBand = filtfilt(b, a, y);
     ratio = sum(yBand.^2) / sum(y.^2);
     disp([classNames{c} ': ' num2str(ratio * 100) ' %'])
 end
-load(listFile);
