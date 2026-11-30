@@ -1,30 +1,28 @@
 function x = load_clip(filePath, fs, N)
-% LOAD_CLIP  Read an audio file and make it: mono, fs Hz, exactly N samples.
-%   x = load_clip(filePath, fs, N)
+% load a clip as mono, fs Hz, N samples
 
-% 1) Read the file
 [x, fsOriginal] = audioread(filePath);
 
-% 2) Stereo -> mono  (average the two channels)
+% stereo to mono
 if size(x, 2) == 2
-    mono = zeros(length(x), 1);              % empty column to fill
-    for n = 1:length(x)                      % go through every sample
-        left  = x(n, 1);                     % left value at sample n
-        right = x(n, 2);                     % right value at sample n
-        mono(n) = (left + right) / 2;        % their average
+    mono = zeros(length(x), 1);
+    for n = 1:length(x)
+        left = x(n, 1);
+        right = x(n, 2);
+        mono(n) = (left + right) / 2;
     end
     x = mono;
 end
 
-% 3) Resample to fs (e.g. 44100 Hz -> 16000 Hz)
+% resample
 if fsOriginal ~= fs
     x = resample(x, fs, fsOriginal);
 end
 
-% 4) Make the length exactly N samples
+% pad or trim
 if length(x) > N
-    x = x(1:N);                              % too long  -> cut the end
+    x = x(1:N);
 else
-    x = [x; zeros(N - length(x), 1)];        % too short -> add zeros (silence)
+    x = [x; zeros(N - length(x), 1)];
 end
 end

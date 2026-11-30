@@ -1,14 +1,14 @@
-# Dataset: 6 GB, too big for GitHub. Download it from Kaggle instead.
+# dataset
 data/
 *.zip
 
-# Generated data files (recreated by running the scripts)
+# generated
 *.mat
 
-# MATLAB temporary / autosave files
+# matlab temp files
 *.asv
 *.m~
 
-# Windows system files
+# windows
 Thumbs.db
 desktop.ini
